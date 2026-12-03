@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200"
+     role="img" aria-labelledby="banner-title">
+  <title id="banner-title">Adam shanyrak with a heartbeat moving from left to right</title>
+<style>
+    .trace { fill: none; stroke: #cc8793; stroke-width: 1.6; }
+    .trace-pulse { stroke: #e53935; stroke-width: 2.5; }
+    .sweep { transform: translateX(-72px); animation: pulse-sweep 1.83s linear infinite; }
+    /* Center the highlight on each spike at the two peaks of the brand heartbeat. */
+    @keyframes pulse-sweep {
+      0% { transform: translateX(-72px); }
+      12% { transform: translateX(226px); }
+      42% { transform: translateX(727px); }
+      58%, 100% { transform: translateX(1000px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep { animation: none; }
+      .trace-pulse { display: none; }
+    }
+  </style>
+  <g clip-path="url(#trace-sides)">
+    <defs><clipPath id="trace-sides"><path d="M0 0h402v200H0z M598 0h402v200H598z"/></clipPath></defs>
+    <svg class="trace" y="45" width="1000" height="100" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <path id="heartbeat-line" vector-effect="non-scaling-stroke" d="M0 55H210l10 -7 10 7h20l11 -23 11 50 12 -38 10 11h415l10 -7 10 7h20l11 -23 11 50 12 -38 10 11h207"/>
+        <clipPath id="pulse-window"><rect class="sweep" x="0" y="0" width="72" height="100"/></clipPath>
+      </defs>
+      <use href="#heartbeat-line"/>
+      <use class="trace-pulse" href="#heartbeat-line" clip-path="url(#pulse-window)"/>
+    </svg>
+  </g>
+  <circle cx="500" cy="100" r="98" fill="none" stroke="#cc8793" stroke-opacity=".55"/>
+  <svg x="412" y="12" width="176" height="176" viewBox="0 0 128 128">
+<svg class="rounded-circle" width="128" height="128" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <g style="transform: scale(0.85); transform-origin: 200px 200px;">
+    <g class="heartbeat">
+      <!-- Stroke lines -->
+      <line class="stroke" x1="76" y1="76" x2="324" y2="324" />
+      <line class="stroke" x1="137" y1="37" x2="363" y2="263" />
+      <line class="stroke" x1="37" y1="137" x2="263" y2="363" />
+      
+      <line class="stroke" x1="76" y1="324" x2="324" y2="76" />
+      <line class="stroke" x1="137" y1="363" x2="363" y2="137" />
+      <line class="stroke" x1="37" y1="263" x2="263" y2="37" />
+
+      <!-- Blood flow particles -->
+      <line class="flow flow-1" x1="76" y1="76" x2="324" y2="324" />
+      <line class="flow flow-2" x1="137" y1="37" x2="363" y2="263" />
+      <line class="flow flow-3" x1="37" y1="137" x2="263" y2="363" />
+      
+      <line class="flow flow-4" x1="76" y1="324" x2="324" y2="76" />
+      <line class="flow flow-5" x1="137" y1="363" x2="363" y2="137" />
+      <line class="flow flow-6" x1="37" y1="263" x2="263" y2="37" />
+    </g>
+  </g>
+
+  <style>
+    .stroke {
+      fill: none;
+      stroke: rgba(229, 57, 53, .35);
+      stroke-width: 45;
+      stroke-linecap: round;
+    }
+
+    .flow {
+      fill: none;
+      stroke: #e53935;
+      stroke-width: 30;
+      stroke-linecap: round;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 120; 
+      animation-duration: 1.83s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+
+    .flow-1, .flow-4 {
+      animation-name: bloodFlowForward;
+    }
+
+    .flow-2, .flow-3, .flow-5, .flow-6 {
+      animation-name: bloodFlowReverse;
+    }
+
+    @keyframes bloodFlowForward {
+      0% {
+        stroke-dashoffset: 180;
+        opacity: 0.7;
+      }
+      5% {
+        opacity: 0.8;
+      }
+      12% {
+        opacity: 1.0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      35% {
+        opacity: 0.8;
+      }
+      42% {
+        opacity: 1.0;
+      }
+      55% {
+        stroke-dashoffset: 40; 
+        opacity: 0.7;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes bloodFlowReverse {
+      0% {
+        stroke-dashoffset: 0;
+        opacity: 0.7;
+      }
+      5% {
+        opacity: 0.8;
+      }
+      12% {
+        opacity: 1.0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      35% {
+        opacity: 0.8;
+      }
+      42% {
+        opacity: 1.0;
+      }
+      55% {
+        stroke-dashoffset: 140; 
+        opacity: 0.7;
+      }
+      100% {
+        stroke-dashoffset: 180;
+        opacity: 0.7;
+      }
+    }
+
+    .heartbeat {
+      animation: heartbeat 1.83s ease-in-out infinite;
+      transform-origin: 200px 200px;
+    }
+
+    @keyframes heartbeat {
+      0%   { transform: scale(1); }
+      12%  { transform: scale(1.08); }
+      25%  { transform: scale(1); }
+      32%  { transform: scale(1); }
+      42%  { transform: scale(1.05); }
+      55%  { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .heartbeat, .flow { animation: none; }
+    }
+  </style>
+</svg>
+  </svg>
+</svg>
+

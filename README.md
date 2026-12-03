@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/shanraq.svg" alt="adam logo" width="128" height="128">
+  <img src="assets/readme-pulse.svg" alt="Adam shanyrak with a red heartbeat travelling from left to right in time with the logo" width="100%">
 </p>
 
 <h1 align="center">adam</h1>
