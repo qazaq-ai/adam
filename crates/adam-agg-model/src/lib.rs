@@ -42,6 +42,9 @@ use burn::tensor::backend::Backend;
 
 /// Model configuration. Sized for Phase 0 PoC; production runs would
 /// scale `vocab_size` to ~17k, `d_model` to 256, `n_layers` to 4-6.
+// Burn 0.17 Config emits `field: field` in its generated constructor.
+// Keep the exception on this derive; handwritten code remains linted.
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Config)]
 pub struct TinyAgtConfig {
     pub vocab_size: usize,

@@ -48,6 +48,9 @@ use burn::nn::{Embedding, EmbeddingConfig, Linear, LinearConfig, loss::CrossEntr
 use burn::prelude::*;
 use burn::tensor::backend::Backend;
 
+// Burn 0.17 Config emits `field: field` in its generated constructor.
+// Keep the exception on this derive; handwritten code remains linted.
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Config)]
 pub struct IntentClassifierConfig {
     pub vocab_size: usize,

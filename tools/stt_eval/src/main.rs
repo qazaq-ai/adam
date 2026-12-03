@@ -356,9 +356,8 @@ impl Sha256 {
         }
         self.buf.extend_from_slice(&len_bits.to_be_bytes());
         let tail: Vec<u8> = std::mem::take(&mut self.buf);
-        for chunk in tail.as_chunks::<64>().0 {
-            let block: [u8; 64] = chunk.try_into().unwrap();
-            self.compress(&block);
+        for block in tail.as_chunks::<64>().0 {
+            self.compress(block);
         }
         self.state
             .iter()
