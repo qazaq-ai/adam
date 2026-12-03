@@ -2,7 +2,7 @@
      role="img" aria-labelledby="banner-title">
   <title id="banner-title">Adam shanyrak with a heartbeat moving from left to right</title>
 <style>
-    .trace { fill: none; stroke: #cc879321; stroke-width: 1.6; }
+    .trace { fill: none; }
     .trace-pulse { stroke: #e53935; stroke-width: 2.5; }
     .sweep { transform: translateX(-72px); animation: pulse-sweep 1.83s linear infinite; }
     /* Center the highlight on each spike at the two peaks of the brand heartbeat. */
@@ -24,11 +24,9 @@
         <path id="heartbeat-line" vector-effect="non-scaling-stroke" d="M0 55H210l10 -7 10 7h20l11 -23 11 50 12 -38 10 11h415l10 -7 10 7h20l11 -23 11 50 12 -38 10 11h207"/>
         <clipPath id="pulse-window"><rect class="sweep" x="0" y="0" width="72" height="100"/></clipPath>
       </defs>
-      <use href="#heartbeat-line"/>
       <use class="trace-pulse" href="#heartbeat-line" clip-path="url(#pulse-window)"/>
     </svg>
   </g>
-  <circle cx="500" cy="100" r="98" fill="none" stroke="#cc879374" stroke-opacity=".55"/>
   <svg x="412" y="12" width="176" height="176" viewBox="0 0 128 128">
 <svg class="rounded-circle" width="128" height="128" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
   <g style="transform: scale(0.85); transform-origin: 200px 200px;">
