@@ -3203,10 +3203,7 @@ pub fn is_kazakh_word_problem(input: &str) -> bool {
                 .nth(i - 1)
                 .is_some_and(|p| p.is_ascii_digit() || p == ')')
     });
-    if has_binary_op {
-        return false;
-    }
-    true
+    !has_binary_op
 }
 
 /// - Integer-only; no fractions / decimals.

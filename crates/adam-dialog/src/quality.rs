@@ -546,10 +546,7 @@ fn contains_latin(value: &str) -> bool {
             current.clear();
         }
     }
-    if !current.is_empty() && !is_allowed_latin_token(&current) {
-        return true;
-    }
-    false
+    !current.is_empty() && !is_allowed_latin_token(&current)
 }
 
 /// Curated whitelist of Latin tokens that may appear in Kazakh-only

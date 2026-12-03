@@ -31,7 +31,6 @@ pub mod score;
 pub mod train;
 pub mod verifier;
 
-use burn::config::Config;
 use burn::module::Module;
 use burn::nn::attention::{MhaInput, MultiHeadAttention, MultiHeadAttentionConfig};
 use burn::nn::loss::CrossEntropyLossConfig;
@@ -42,15 +41,23 @@ use burn::tensor::backend::Backend;
 
 /// Model configuration. Sized for Phase 0 PoC; production runs would
 /// scale `vocab_size` to ~17k, `d_model` to 256, `n_layers` to 4-6.
-#[derive(Debug, Config)]
-pub struct TinyAgtConfig {
-    pub vocab_size: usize,
-    pub max_seq_len: usize,
-    pub d_model: usize,
-    pub n_heads: usize,
-    pub n_layers: usize,
-    pub d_ff: usize,
+// Burn 0.17 Config emits `field: field` in a sibling generated impl.
+// Isolate that expansion so handwritten model code remains linted.
+#[allow(clippy::redundant_field_names)]
+mod config {
+    use burn::config::Config;
+
+    #[derive(Debug, Config)]
+    pub struct TinyAgtConfig {
+        pub vocab_size: usize,
+        pub max_seq_len: usize,
+        pub d_model: usize,
+        pub n_heads: usize,
+        pub n_layers: usize,
+        pub d_ff: usize,
+    }
 }
+pub use config::TinyAgtConfig;
 
 impl TinyAgtConfig {
     /// Default tiny config for PoC: ~200K params @ vocab 1000.

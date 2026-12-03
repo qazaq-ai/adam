@@ -35,7 +35,7 @@ pub fn sha256(msg: &[u8]) -> [u8; 32] {
     padded.extend_from_slice(&bit_len.to_be_bytes());
 
     let mut w = [0u32; 64];
-    for block in padded.chunks_exact(64) {
+    for block in padded.as_chunks::<64>().0 {
         for (i, wi) in w.iter_mut().enumerate().take(16) {
             let j = i * 4;
             *wi = u32::from_be_bytes([block[j], block[j + 1], block[j + 2], block[j + 3]]);
@@ -191,7 +191,7 @@ pub fn sha512(msg: &[u8]) -> [u8; 64] {
     padded.extend_from_slice(&bit_len.to_be_bytes());
 
     let mut w = [0u64; 80];
-    for block in padded.chunks_exact(128) {
+    for block in padded.as_chunks::<128>().0 {
         for (i, wi) in w.iter_mut().enumerate().take(16) {
             let j = i * 8;
             *wi = u64::from_be_bytes([

@@ -2999,10 +2999,7 @@ fn detect_statement_of_wellbeing(tokens: &[String], joined: &str) -> bool {
     let has_political_subject = tokens
         .iter()
         .any(|t| POLITICAL_SUBJECTS.contains(&t.as_str()));
-    if has_political_subject {
-        return false;
-    }
-    true
+    !has_political_subject
 }
 
 // --- v0.8.0 new recognisers ------------------------------------------------
